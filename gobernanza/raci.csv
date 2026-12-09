@@ -1,0 +1,9 @@
+actividad,DEV,SEC,OPS,PO
+Definir requisitos de seguridad,C,R,I,A
+Modelado de amenazas,R,A,C,C
+Escribir código seguro y pruebas de seguridad,AR,C,I,I
+Mantener el pipeline y sus gates,C,C,AR,I
+Triage de hallazgos de seguridad,R,A,I,I
+Aceptación formal de riesgo,C,R,I,A
+Gestión de secretos y accesos,R,C,A,I
+Respuesta a incidentes,C,A,R,I

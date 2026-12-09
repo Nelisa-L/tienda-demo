@@ -1,0 +1,11 @@
+id,riesgo,probabilidad,impacto,dueno,tratamiento,estado
+R-01,Inyección SQL en /usuario,4,5,DEV,Mitigar,Mitigado
+R-02,Inyección de comandos en /ping,3,5,DEV,Mitigar,Mitigado
+R-03,Secreto hardcodeado en el código,4,4,DEV,Mitigar,Mitigado
+R-04,Contraseñas con hash MD5,4,4,DEV,Mitigar,Mitigado
+R-05,Secretos ya expuestos en historial Git,3,5,SEC,Mitigar,Abierto
+R-06,Dependencias vulnerables sin escaneo,4,4,OPS,Mitigar,Abierto
+R-07,Hallazgos LOW residuales de Bandit,2,1,DEV,Aceptar,Aceptado
+R-08,Seguridad percibida como cuello de botella,4,3,PO,Mitigar,Abierto
+R-09,Sin responsable de respuesta a incidentes,2,5,OPS,Mitigar,Mitigado
+R-10,Consulta de usuarios sin autenticación,4,4,DEV,Mitigar,Mitigado
