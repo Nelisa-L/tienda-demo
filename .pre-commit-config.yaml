@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (secretos en cambios preparados)
+        entry: ./bin/gitleaks git --pre-commit --staged --redact --verbose --no-banner
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: gate-seguridad
+        name: gate de seguridad M1 (Bandit)
+        entry: ./scripts/security_gate.sh
+        language: system
+        pass_filenames: false
+        always_run: true
