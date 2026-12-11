@@ -1,8 +1,8 @@
 # La última regla que coincide gana. Los dueños siguen la RACI del Módulo 1.
-*                     @taller/dev
-/scripts/             @taller/seguridad
-/gobernanza/          @taller/seguridad @taller/producto
-/.github/             @taller/seguridad
-/SECURITY.md          @taller/seguridad
-/requirements*.txt    @taller/seguridad @taller/dev
-/requirements*.in     @taller/seguridad @taller/dev
+*                     @Nelisa-L
+/scripts/             @Nelisa-L
+/gobernanza/          @Nelisa-L @Nelisa-L
+/.github/             @Nelisa-L
+/SECURITY.md          @Nelisa-L
+/requirements*.txt    @Nelisa-L @Nelisa-L
+/requirements*.in     @Nelisa-L @Nelisa-L
