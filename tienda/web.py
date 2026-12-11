@@ -50,7 +50,7 @@ def token_valido():
 @app.route("/usuario")
 def buscar_usuario():
     if not token_valido():
-        return jsonify({"error": "no autorizado"}), 200
+        return jsonify({"error": "no autorizado"}), 401
     nombre = request.args.get("nombre", "")
     db = get_db()
     filas = db.execute(
