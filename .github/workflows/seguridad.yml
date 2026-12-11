@@ -33,15 +33,39 @@ jobs:
           path: reports/
 
   sast:
-    name: SAST (Bandit + gate)
+    name: SAST (Bandit + Semgrep)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - name: Descargar el código
+        uses: actions/checkout@v5
+      - name: Instalar Python
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: ./scripts/ci/preparar_entorno.sh
-      - run: ./scripts/security_gate.sh
+      - name: Preparar el entorno desde el lockfile
+        run: ./scripts/ci/preparar_entorno.sh
+      - name: Instalar Semgrep (versión fija)
+        run: |
+          .venv/bin/pip install --quiet semgrep==1.90.0
+          .venv/bin/pip install --quiet "setuptools<82"
+      - name: Bandit como compuerta (bloquea hallazgos HIGH)
+        run: ./scripts/security_gate.sh
+      - name: Semgrep con reglas propias (bloquea cualquier hallazgo)
+        if: always()
+        run: |
+          mkdir -p reports
+          .venv/bin/semgrep scan --config .semgrep/tienda.yml --metrics=off --disable-version-check --error --sarif --output reports/semgrep.sarif tienda
+      - name: Resumen del reporte SARIF
+        if: always()
+        run: jq -r '.runs[].results[] | .ruleId + "  " + .locations[0].physicalLocation.artifactLocation.uri' reports/semgrep.sarif || true
+      - name: Guardar reportes como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-sast
+          path: |
+            reports/bandit.json
+            reports/semgrep.sarif
 
   secretos:
     name: Secretos (Gitleaks en todo el historial)

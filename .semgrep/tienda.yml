@@ -1,0 +1,11 @@
+rules:
+  - id: tienda-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "subprocess con shell=True permite inyección de comandos (use lista de argumentos y shell=False)"
+    pattern: subprocess.run(..., shell=True, ...)
+  - id: tienda-sql-con-fstring
+    languages: [python]
+    severity: ERROR
+    message: "Consulta SQL construida con f-string (inyección SQL); use parámetros con ?"
+    pattern: $DB.execute(f"...", ...)
