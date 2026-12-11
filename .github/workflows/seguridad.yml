@@ -1,0 +1,75 @@
+name: seguridad
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seguridad-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: Pruebas de seguridad (pytest)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: ./scripts/ci/preparar_entorno.sh
+      - run: mkdir -p reports && .venv/bin/pytest -q --junitxml=reports/pytest.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reportes-pruebas
+          path: reports/
+
+  sast:
+    name: SAST (Bandit + gate)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: ./scripts/ci/preparar_entorno.sh
+      - run: ./scripts/security_gate.sh
+
+  secretos:
+    name: Secretos (Gitleaks en todo el historial)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: curl -fsSLO https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
+      - run: curl -fsSLO https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_checksums.txt
+      - run: sha256sum --ignore-missing -c gitleaks_8.21.2_checksums.txt
+      - run: tar -xzf gitleaks_8.21.2_linux_x64.tar.gz gitleaks
+      - run: ./gitleaks git --redact --no-banner
+
+  dependencias:
+    name: Dependencias (pip-audit)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: ./scripts/ci/preparar_entorno.sh
+      - run: .venv/bin/pip-audit -r requirements.txt --no-deps --disable-pip
+
+  gobernanza:
+    name: Gobernanza (SECURITY.md y CODEOWNERS)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 scripts/validar_repo.py
