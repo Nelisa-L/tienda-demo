@@ -1,0 +1,5 @@
+pytest: 10 passed in 8.12s
+bandit-gate: GATE: OK -> sin hallazgos ALTA
+semgrep: Ran 2 rules on 3 files: 0 findings.
+pip-audit: No known vulnerabilities found
+trivy-dockerfile: sin hallazgos HIGH/CRITICAL
