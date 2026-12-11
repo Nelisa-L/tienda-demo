@@ -1,0 +1,8 @@
+# Herramientas de desarrollo y seguridad (no se despliegan)
+-c requirements.txt
+bandit
+pytest
+pre-commit
+git-filter-repo
+pip-audit
+pip-tools

@@ -1,0 +1,2 @@
+# Dependencias directas de ejecución (lo que la aplicación necesita)
+flask>=3.0,<4
