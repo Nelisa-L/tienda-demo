@@ -1,0 +1,13 @@
+commit_auditado: 750c59a
+commit_remediacion: 585df11
+fecha_utc: 2026-12-11T17:51:18Z
+bandit: bandit 1.9.4
+semgrep: 1.90.0
+pip-audit: pip-audit 2.10.1
+trivy: Version: 0.69.3
+gitleaks: 8.21.2
+sha256 de los reportes originales (auditoria/entrada):
+b43078966875a91fc02d54decbd53b1543cdabd1915064ed90d7af80a633fea7  bandit.json
+c7e464d510995398c88086d3df1144c76af51a3110d79537cc8259e2307e1208  semgrep.sarif
+4c2b957918cb7cd8ec5c0a9081ba285c6c05a81a7eff19c95a312ab7f7795237  pip-audit.json
+6867a4a1a1d071e92ffd8485ecb4be4bae734ce35fddbbb526dbb6132d0b9f7c  trivy-config.sarif
