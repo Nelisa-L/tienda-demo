@@ -9,3 +9,7 @@ bin/
 !.env.example
 *.pem
 *.key
+auditoria/entrada/
+auditoria/para_ia/
+auditoria/prompt-*.txt
+auditoria/parches/
